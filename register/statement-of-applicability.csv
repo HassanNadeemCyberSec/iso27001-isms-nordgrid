@@ -1,0 +1,94 @@
+Control,Title,Theme,Applicable,Reason,Status,Implementation,Evidence,EvidenceType
+5.1,Policies for information security,Organizational,Yes,Baseline; NIS2,Documented,"Information security policy and three topic policies, approved by management",policies/,Document
+5.2,Information security roles and responsibilities,Organizational,Yes,Baseline,Documented,Roles and RACI for ISMS activities,docs/02-leadership-and-roles.md,Document
+5.3,Segregation of duties,Organizational,Yes,R03 R13,Partial,Conflicting group combinations flagged in every access review (rule AR-007),https://github.com/HassanNadeemCyberSec/entra-id-access-review,Lab
+5.4,Management responsibilities,Organizational,Yes,NIS2,Documented,"Management approves policies, accepts risks, chairs the management review",docs/06-management-review-2026-12.md,Document
+5.5,Contact with authorities,Organizational,Yes,NIS2; EnWG,Documented,"BSI, BNetzA, data protection authority, police listed with deadlines",docs/02-leadership-and-roles.md,Document
+5.6,Contact with special interest groups,Organizational,Yes,Baseline,Not in lab,Membership of UP KRITIS and Allianz für Cyber-Sicherheit planned,docs/02-leadership-and-roles.md,Design
+5.7,Threat intelligence,Organizational,Yes,R01 R07,Not in lab,SOC uses vendor and CERT feeds for identity attacks and ransomware,,Design
+5.8,Information security in project management,Organizational,Yes,Baseline,Not in lab,Security checklist at project start and go-live,,Design
+5.9,Inventory of information and other associated assets,Organizational,Yes,Baseline,Partial,Asset inventory; application identities inventoried automatically,register/asset-inventory.csv; https://github.com/HassanNadeemCyberSec/entra-id-nonhuman-identity-inventory,Lab
+5.10,Acceptable use of information and other associated assets,Organizational,Yes,R14,Documented,Acceptable use section in the information security policy,policies/information-security-policy.md,Document
+5.11,Return of assets,Organizational,Yes,R02,Partial,Leaver accounts disabled automatically; device return on the HR leaver checklist,https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+5.12,Classification of information,Organizational,Yes,R13,Documented,"Four classes: Public, Internal, Confidential, Strictly confidential",policies/information-security-policy.md,Document
+5.13,Labelling of information,Organizational,Yes,R13,Not in lab,Microsoft 365 sensitivity labels matching the four classes (needs licence),,Design
+5.14,Information transfer,Organizational,Yes,R13,Not in lab,Confidential information encrypted when sent outside NordGrid,policies/information-security-policy.md,Design
+5.15,Access control,Organizational,Yes,R01 R03 R08 R13,Implemented,Access control policy; role-based groups; least privilege,policies/access-control-policy.md; https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+5.16,Identity management,Organizational,Yes,R02,Implemented,"HR-driven joiner-mover-leaver automation, one identity per person matched by employee ID",https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+5.17,Authentication information,Organizational,Yes,R01 R04 R11,Partial,One-time passwords changed at first sign-in; app credential lifetime and consent checked by the inventory,policies/authentication-policy.md; https://github.com/HassanNadeemCyberSec/entra-id-nonhuman-identity-inventory,Lab
+5.18,Access rights,Organizational,Yes,R02 R03 R09,Implemented,"Quarterly access review with reviewer decisions, safety guards and evidence; first live campaign 2026-12-03",https://github.com/HassanNadeemCyberSec/entra-id-access-review,Lab
+5.19,Information security in supplier relationships,Organizational,Yes,R09,Partial,Guest and supplier accounts need a sponsor and end date; reviewed quarterly (rule AR-014),https://github.com/HassanNadeemCyberSec/entra-id-access-review,Lab
+5.20,Addressing information security within supplier agreements,Organizational,Yes,R09,Not in lab,Security and incident-notification clauses in supplier contracts,,Design
+5.21,Managing information security in the ICT supply chain,Organizational,Yes,R04 NIS2,Not in lab,Security questionnaire for ICT suppliers before contract,,Design
+5.22,"Monitoring, review and change management of supplier services",Organizational,Yes,R09,Not in lab,Yearly review of critical suppliers,,Design
+5.23,Information security for use of cloud services,Organizational,Yes,R04 R11,Partial,Entra ID configured as code; application permissions and consents inventoried,https://github.com/HassanNadeemCyberSec/entra-id-conditional-access-framework; https://github.com/HassanNadeemCyberSec/entra-id-nonhuman-identity-inventory,Lab
+5.24,Information security incident management planning and preparation,Organizational,Yes,NIS2,Not in lab,Incident response plan with BSI reporting deadlines,docs/02-leadership-and-roles.md,Design
+5.25,Assessment and decision on information security events,Organizational,Yes,R10,Not in lab,SOC triage criteria for events,,Design
+5.26,Response to information security incidents,Organizational,Yes,R01 R10,Not in lab,"Compromised-account playbook: disable, revoke sessions, reset, investigate",policies/logging-and-monitoring-policy.md,Design
+5.27,Learning from information security incidents,Organizational,Yes,Baseline,Not in lab,Post-incident review feeds the risk register,,Design
+5.28,Collection of evidence,Organizational,Yes,R10,Not in lab,Log export with integrity protection for investigations,policies/logging-and-monitoring-policy.md,Design
+5.29,Information security during disruption,Organizational,Yes,R06,Partial,Break-glass account excluded from all Conditional Access policies,https://github.com/HassanNadeemCyberSec/entra-id-conditional-access-framework,Lab
+5.30,ICT readiness for business continuity,Organizational,Yes,R07,Not in lab,Recovery objectives and restore tests for critical services,,Design
+5.31,"Legal, statutory, regulatory and contractual requirements",Organizational,Yes,NIS2; EnWG; GDPR,Documented,Register of requirements and mapping to controls,docs/07-regulatory-mapping.md,Document
+5.32,Intellectual property rights,Organizational,Yes,Baseline,Not in lab,Software licence management,,Design
+5.33,Protection of records,Organizational,Yes,R10,Partial,IAM logs and access review evidence kept 3 years; review evidence is read back to rebuild the before state,https://github.com/HassanNadeemCyberSec/entra-id-access-review,Lab
+5.34,Privacy and protection of PII,Organizational,Yes,R13 GDPR,Partial,HR data only through GRP-App-HRIS; personal data redacted from published evidence,https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+5.35,Independent review of information security,Organizational,Yes,EnWG,Not in lab,Certification audit by an accredited body,,Design
+5.36,"Compliance with policies, rules and standards for information security",Organizational,Yes,Baseline,Documented,Internal audit; automated control checks (planned in this repo),audits/internal-audit-2026-12.md,Document
+5.37,Documented operating procedures,Organizational,Yes,R15,Implemented,"Runbooks in every IAM repository README, with safe test modes",IAM repositories,Lab
+6.1,Screening,People,Yes,Baseline,Not in lab,Background checks for roles with privileged or OT access,,Design
+6.2,Terms and conditions of employment,People,Yes,Baseline,Not in lab,Security duties in employment contracts,,Design
+6.3,"Information security awareness, education and training",People,Yes,R14 NIS2,Not in lab,"Yearly awareness training, phishing simulation; management training (NIS2)",,Design
+6.4,Disciplinary process,People,Yes,Baseline,Not in lab,HR disciplinary process for policy breaches,policies/information-security-policy.md,Design
+6.5,Responsibilities after termination or change of employment,People,Yes,R02 R03,Implemented,Leaver and mover access removed automatically; disabled accounts never re-enabled without approval,https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+6.6,Confidentiality or non-disclosure agreements,People,Yes,Baseline,Not in lab,NDAs for staff and suppliers,,Design
+6.7,Remote working,People,Yes,R01 R14,Partial,"MFA and country restriction designed as Conditional Access policies, validated offline",https://github.com/HassanNadeemCyberSec/entra-id-conditional-access-framework,Lab
+6.8,Information security event reporting,People,Yes,R10,Not in lab,Report button and SOC hotline,,Design
+7.1,Physical security perimeters,Physical,Yes,R07,Not in lab,Head office and data centre room with controlled perimeter,,Design
+7.2,Physical entry,Physical,Yes,R07,Not in lab,"Badge access, visitor log",,Design
+7.3,"Securing offices, rooms and facilities",Physical,Yes,Baseline,Not in lab,Locked server and network rooms,,Design
+7.4,Physical security monitoring,Physical,Yes,Baseline,Not in lab,CCTV and alarm for the data centre room,,Design
+7.5,Protecting against physical and environmental threats,Physical,Yes,R07,Not in lab,"Fire suppression, flood sensors",,Design
+7.6,Working in secure areas,Physical,Yes,Baseline,Not in lab,Rules for work in the data centre room,,Design
+7.7,Clear desk and clear screen,Physical,Yes,R13,Not in lab,Screen lock after 10 minutes; clear desk rule,,Design
+7.8,Equipment siting and protection,Physical,Yes,Baseline,Not in lab,Servers in racks in the data centre room,,Design
+7.9,Security of assets off-premises,Physical,Yes,R13,Not in lab,"Laptop disk encryption, no Strictly confidential data on private devices",,Design
+7.10,Storage media,Physical,Yes,R13,Not in lab,USB storage blocked by default,,Design
+7.11,Supporting utilities,Physical,Yes,R07,Not in lab,UPS and generator for the data centre room,,Design
+7.12,Cabling security,Physical,Yes,Baseline,Not in lab,Network cabling in closed ducts,,Design
+7.13,Equipment maintenance,Physical,Yes,Baseline,Not in lab,Maintenance contracts for data centre equipment,,Design
+7.14,Secure disposal or re-use of equipment,Physical,Yes,R13,Not in lab,Certified wiping and destruction,,Design
+8.1,User endpoint devices,Technological,Yes,R07 R14,Not in lab,Managed laptops; compliant-device requirement for sensitive apps,,Design
+8.2,Privileged access rights,Technological,Yes,R01 R04 R11,Implemented,At most 2 Global Administrators plus break-glass; admin roles reviewed by the CISO; personal account removed from Global Administrator on 2026-12-03,https://github.com/HassanNadeemCyberSec/entra-id-access-review,Lab
+8.3,Information access restriction,Technological,Yes,R03 R13,Implemented,Application access only through GRP-App-* groups derived from the HR department,https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+8.4,Access to source code,Technological,Yes,R04 R15,Implemented,IAM code in GitHub; no secrets or tenant data committed; tokens read from environment variables,IAM repositories,Lab
+8.5,Secure authentication,Technological,Yes,R01 R05 R14,Partial,"Conditional Access for MFA, legacy-auth block and country restriction designed and validated; deployment needs Entra ID P1",https://github.com/HassanNadeemCyberSec/entra-id-conditional-access-framework,Lab
+8.6,Capacity management,Technological,Yes,Baseline,Not in lab,Capacity monitoring for on-premises servers,,Design
+8.7,Protection against malware,Technological,Yes,R07,Not in lab,EDR on all endpoints and servers,,Design
+8.8,Management of technical vulnerabilities,Technological,Yes,R07,Not in lab,Monthly scanning; critical patches within 14 days,,Design
+8.9,Configuration management,Technological,Yes,R12,Partial,Conditional Access policies kept as JSON in Git with validation tests,https://github.com/HassanNadeemCyberSec/entra-id-conditional-access-framework,Lab
+8.10,Information deletion,Technological,Yes,R13 GDPR,Not in lab,Disabled leaver accounts deleted after the retention period,,Design
+8.11,Data masking,Technological,Yes,R13,Partial,"Tenant ID, emails and personal account names redacted from published evidence",IAM repositories,Lab
+8.12,Data leakage prevention,Technological,Yes,R13,Not in lab,DLP rules for Confidential data in Microsoft 365,,Design
+8.13,Information backup,Technological,Yes,R07 R12,Not in lab,"Daily backups, offline copy, quarterly restore test",,Design
+8.14,Redundancy of information processing facilities,Technological,Yes,R07,Not in lab,Redundant domain controllers; cloud services with Microsoft SLA,,Design
+8.15,Logging,Technological,Yes,R10,Partial,Entra ID audit and sign-in logs; IAM action logs and review evidence; export to SIEM planned (free tier keeps 7 days),policies/logging-and-monitoring-policy.md; https://github.com/HassanNadeemCyberSec/entra-id-jml-automation,Lab
+8.16,Monitoring activities,Technological,Yes,R10,Not in lab,"SOC alerts for break-glass sign-ins, new admins, new app credentials",policies/logging-and-monitoring-policy.md,Design
+8.17,Clock synchronization,Technological,Yes,R10,Not in lab,All systems use a trusted time source,,Design
+8.18,Use of privileged utility programs,Technological,Yes,R01,Not in lab,Admin tools only on privileged access workstations,,Design
+8.19,Installation of software on operational systems,Technological,Yes,R07,Not in lab,"Only approved software, installed by IT",,Design
+8.20,Networks security,Technological,Yes,R05 R07,Not in lab,Firewalls and segmentation of office network,,Design
+8.21,Security of network services,Technological,Yes,R07,Not in lab,Security requirements for network service providers,,Design
+8.22,Segregation of networks,Technological,Yes,R08,Documented,IT and OT separated; separate OT forest with no identity sync or trust,https://github.com/HassanNadeemCyberSec/iam-platform-comparison,Document
+8.23,Web filtering,Technological,Yes,R07,Not in lab,Web filtering of known malicious sites,,Design
+8.24,Use of cryptography,Technological,Yes,R13,Not in lab,"TLS for all services, disk encryption on laptops",,Design
+8.25,Secure development life cycle,Technological,Yes,R15,Partial,"IAM automation: tests in CI, -WhatIf before changes, review before push",IAM repositories,Lab
+8.26,Application security requirements,Technological,Yes,Baseline,Not in lab,Security requirements in software purchases,,Design
+8.27,Secure system architecture and engineering principles,Technological,Yes,R08,Documented,"Least privilege, identity first, IT/OT separation",https://github.com/HassanNadeemCyberSec/iam-platform-comparison,Document
+8.28,Secure coding,Technological,Yes,R04 R15,Partial,PowerShell code tested with Pester; secrets never in code; input validated,IAM repositories,Lab
+8.29,Security testing in development and acceptance,Technological,Yes,R15,Implemented,Automated Pester tests on every push in GitHub Actions,IAM repositories,Lab
+8.30,Outsourced development,Technological,Yes,Baseline,Not in lab,Security requirements in development contracts,,Design
+8.31,"Separation of development, test and production environments",Technological,Yes,R12 R15,Implemented,Simulate mode with sample tenants; the production tenant is touched only with -TenantId,IAM repositories,Lab
+8.32,Change management,Technological,Yes,R06 R12,Partial,"Changes previewed with -WhatIf, confirmed, logged; Conditional Access deployed report-only first",IAM repositories,Lab
+8.33,Test information,Technological,Yes,R13,Implemented,Only fictional identities in sample and test data,IAM repositories,Lab
+8.34,Protection of information systems during audit testing,Technological,Yes,R12,Implemented,Audit scripts are read-only (GET only) and request read scopes only,https://github.com/HassanNadeemCyberSec/entra-id-access-review; https://github.com/HassanNadeemCyberSec/entra-id-nonhuman-identity-inventory,Lab

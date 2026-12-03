@@ -1,0 +1,28 @@
+# Risk register
+
+Generated from [register/risk-register.csv](../register/risk-register.csv) by `scripts/Export-IsmsRegisters.ps1`. Method: [03 Risk method](03-risk-method.md).
+
+| Level | Before treatment | After treatment |
+|---|---|---|
+| Critical | 1 | 0 |
+| High | 12 | 3 |
+| Medium | 2 | 9 |
+| Low | 0 | 3 |
+
+| ID | Risk | Score | Treatment and controls | Residual | Owner | Status |
+|---|---|---|---|---|---|---|
+| R01 | **Admin account phished, attacker takes over the tenant**<br>Threat: Phishing, MFA fatigue, token theft<br>Weakness: Admins without phishing-resistant MFA; too many Global Administrators | 4 x 5 = **20** Critical | Phishing-resistant MFA for admins (CA001); reduce Global Administrators to 2 + break-glass (done 2026-12-03, access review); separate admin accounts<br>Annex A: 5.17 8.2 8.5 5.15 | 2 x 5 = **10** High | CISO | In progress |
+| R04 | **Application secret leaks and is used to access data**<br>Threat: Secret committed to code, stolen from a developer laptop<br>Weakness: Client secrets with long lifetimes; apps with application permissions; apps without owners | 3 x 5 = **15** High | Non-human identity inventory with 14 rules (done); secrets max 6 months, certificates max 12 months; move to certificates and managed identities (planned 2027 Q1)<br>Annex A: 5.17 5.23 8.2 8.4 | 2 x 5 = **10** High | IAM team | In progress |
+| R07 | **Ransomware encrypts office systems**<br>Threat: Ransomware group<br>Weakness: Unpatched endpoints, flat network, weak backups | 3 x 5 = **15** High | EDR on endpoints, patching within 14 days, offline backups, tested restore<br>Annex A: 8.7 8.8 8.13 8.20 | 2 x 5 = **10** High | Head of IT | In progress |
+| R10 | **Attack goes unnoticed**<br>Threat: Attacker uses valid credentials<br>Weakness: Short log retention, no alerts for admin changes | 3 x 4 = **12** High | Export Entra ID logs to the SIEM; alerts from the logging policy (planned)<br>Annex A: 8.15 8.16 | 2 x 4 = **8** Medium | SOC | Planned |
+| R09 | **Supplier or consultant has too much access**<br>Threat: Compromised supplier account<br>Weakness: Guests without owner or end date; standing admin rights for externals | 3 x 4 = **12** High | Guest accounts reviewed every quarter (rule AR-014); end date and sponsor required<br>Annex A: 5.19 5.20 5.18 | 2 x 4 = **8** Medium | IAM team | Treated |
+| R11 | **Over-consented app used to change all users**<br>Threat: Abuse of an app with broad delegated consent<br>Weakness: Admin consent for all users with User.ReadWrite.All (found 2026-12-03) | 3 x 4 = **12** High | Revoke the tenant-wide consent; grant to named admins only; admin consent workflow<br>Annex A: 5.17 5.23 8.2 | 1 x 4 = **4** Low | IAM team | Open |
+| R03 | **Access piles up when people change jobs**<br>Threat: Insider misuse, larger blast radius after compromise<br>Weakness: Movers keep old groups; no regular review | 4 x 3 = **12** High | JML mover handling (done); quarterly access review (first campaign 2026-12-03)<br>Annex A: 5.15 5.18 8.3 | 2 x 3 = **6** Medium | IAM team | Treated |
+| R02 | **Leaver keeps access after leaving**<br>Threat: Former employee misuses access<br>Weakness: Manual offboarding, HR not connected to IT | 3 x 4 = **12** High | HR-driven JML automation: disable, revoke sessions, remove groups on last day (done)<br>Annex A: 5.16 5.18 6.5 | 1 x 4 = **4** Low | IAM team | Treated |
+| R05 | **Legacy authentication bypasses MFA**<br>Threat: Password spraying against POP/IMAP/SMTP<br>Weakness: Legacy protocols still allowed | 3 x 4 = **12** High | Block legacy authentication (CA003): designed and validated, deployment needs Entra ID P1<br>Annex A: 8.5 8.20 | 1 x 4 = **4** Low | IAM team | Planned |
+| R14 | **Staff approve fake MFA prompts or give away codes**<br>Threat: Social engineering<br>Weakness: Low awareness, push MFA without number matching | 3 x 4 = **12** High | Number matching (Microsoft default), awareness training, phishing simulation<br>Annex A: 6.3 8.5 | 2 x 4 = **8** Medium | CISO | In progress |
+| R13 | **Breach of HR personal data**<br>Threat: Unauthorised access to HR data<br>Weakness: Broad access to HR systems | 2 x 5 = **10** High | HR system access only through GRP-App-HRIS, reviewed by HR manager every quarter<br>Annex A: 5.34 8.3 5.15 | 1 x 5 = **5** Medium | Head of HR | Treated |
+| R06 | **All admins locked out by a wrong policy**<br>Threat: Misconfigured Conditional Access policy<br>Weakness: No tested emergency access | 2 x 5 = **10** High | Break-glass account excluded from all policies; deploy script refuses without the exclusion; report-only first (done); second break-glass account (open)<br>Annex A: 5.29 8.32 8.5 | 1 x 5 = **5** Medium | CISO | In progress |
+| R08 | **Attack spreads from office IT to grid control**<br>Threat: Attacker moves laterally from IT to OT<br>Weakness: Shared identities or trusts between IT and OT | 2 x 5 = **10** High | Separate OT forest with no sync or trust to IT/Entra ID; jump hosts with separate accounts<br>Annex A: 8.22 8.27 5.15 | 1 x 5 = **5** Medium | CISO | Treated |
+| R15 | **IAM automation depends on one person**<br>Threat: Key person leaves or is unavailable<br>Weakness: Undocumented scripts | 3 x 3 = **9** Medium | Runbooks in each repository, automated tests in CI, -WhatIf before every change (done)<br>Annex A: 5.37 8.25 8.29 | 2 x 3 = **6** Medium | IAM team | Treated |
+| R12 | **Identity configuration lost or changed without trace**<br>Threat: Accidental change, malicious admin<br>Weakness: No backup or history of configuration | 2 x 4 = **8** Medium | Conditional Access policies kept as code in Git (done); configuration export (planned)<br>Annex A: 8.9 8.13 8.32 | 2 x 3 = **6** Medium | IAM team | In progress |

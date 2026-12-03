@@ -1,0 +1,16 @@
+AssetId,Asset,Type,Owner,Location,Confidentiality,Integrity,Availability,Classification,InScope
+A01,Microsoft Entra ID tenant,Service,CISO,Microsoft cloud (EU),3,3,3,Strictly confidential,Yes
+A02,"Privileged accounts (Global Administrator, other admin roles)",Identity,CISO,Entra ID,3,3,3,Strictly confidential,Yes
+A03,Emergency (break-glass) accounts,Identity,CISO,Entra ID,3,3,3,Strictly confidential,Yes
+A04,Staff user accounts and group memberships,Identity,IAM team,"Entra ID, Active Directory",2,3,3,Confidential,Yes
+A05,Application registrations and service principals,Identity,IAM team,Entra ID,3,3,2,Strictly confidential,Yes
+A06,Conditional Access policies (as code),Configuration,IAM team,"Entra ID, GitHub",2,3,3,Internal,Yes
+A07,HR master data (HRIS export),Information,Head of HR,HRIS,3,3,2,Confidential,Yes
+A08,"Microsoft 365 (Exchange Online, SharePoint, Teams)",Service,Head of IT,Microsoft cloud (EU),3,2,3,Confidential,Yes
+A09,ERP (finance and payroll),Application,Head of Finance,Data centre Berlin,3,3,2,Confidential,Yes
+A10,CRM (customer data),Application,Head of Sales,SaaS,3,2,2,Confidential,Yes
+A11,On-premises Active Directory (office),Service,Head of IT,Data centre Berlin,3,3,3,Strictly confidential,Yes
+A12,IAM automation code and pipelines,Software,IAM team,GitHub,2,3,2,Internal,Yes
+A13,Audit logs and review evidence,Information,SOC,"SIEM, Entra ID, project folders",2,3,2,Confidential,Yes
+A14,Staff laptops,Hardware,Head of IT,Office and remote,3,2,2,Confidential,Yes
+A15,Grid control systems and OT Active Directory,Service,Head of Grid Operations,Control centre,3,3,3,Strictly confidential,No (separate OT scope)
