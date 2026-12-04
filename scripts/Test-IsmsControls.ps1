@@ -71,7 +71,7 @@ else {
     if (-not $PSBoundParameters.ContainsKey('AsOf')) { $AsOf = (Get-Date).ToUniversalTime() }
 }
 $AsOf = $AsOf.ToUniversalTime()
-$runId = 'IC-' + $AsOf.ToString('yyyy-MM-dd') + $(if ($Simulate) { '-sample' } else { '' })
+$runId = 'IC-' + $AsOf.ToString('yyyy-MM-dd-HHmm') + $(if ($Simulate) { '-sample' } else { '' })
 
 $results = @(Invoke-IcControlCheck -Snapshot $snapshot -Config $config -Hr $hr -AccessReview $review -BreakGlassTests $tests -AsOf $AsOf)
 

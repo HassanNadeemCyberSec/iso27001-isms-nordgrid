@@ -40,10 +40,11 @@ reporting duties. So for NordGrid, ISO 27001 is a legal requirement, not a nice-
 | Risks | 15 risks; **1 Critical and 12 High** before treatment, **0 Critical and 3 High** after |
 | Statement of Applicability | 93 controls: 12 implemented and 17 partly implemented in the lab, 10 documented, 54 applicable but outside the lab |
 | Internal audit | 5 conforming, **3 minor nonconformities**, 3 observations, all from the real tenant |
-| Objectives | 5 of 8 measured objectives met |
+| Objectives | 5 of 8 met at the audit; **7 of 8 after treatment**, measured by the automated check |
 
 The three nonconformities are real: 5 users without MFA (Conditional Access needs a licence), a
-tenant-wide admin consent for a powerful app, and only one break-glass account.
+tenant-wide admin consent for a powerful app, and only one break-glass account. NC-2 and NC-3 were
+closed on 4 December 2026 and NC-1 corrected, each verified by re-running the control check.
 
 ## Where the evidence comes from
 
@@ -92,7 +93,7 @@ measures them against the tenant through Microsoft Graph, using **read-only** pe
 .\scripts\Test-IsmsControls.ps1 -TenantId <tenant-id> -AccessReviewPath <campaign folder> -FailOnNotMet
 ```
 
-Each run writes `reports/IC-<date>/control-check.md`, `results.csv` and `results.json` as evidence
+Each run writes `reports/IC-<date>-<time>/control-check.md`, `results.csv` and `results.json` as evidence
 for the SoA and the management review. Targets, exceptions and the objective-to-control mapping are in
 [`config/control-checks.json`](config/control-checks.json); break-glass tests are recorded in
 [`register/breakglass-tests.csv`](register/breakglass-tests.csv). If the script cannot read something

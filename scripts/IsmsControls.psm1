@@ -59,20 +59,30 @@ function Get-IcEnabledUsers {
 #region Checks ----------------------------------------------------------------------------------
 
 function Measure-IcMfa {
-    <# O1: share of enabled member accounts with at least one MFA method. #>
+    <#
+        O1: share of enabled member accounts with at least one usable MFA method.
+        A method only counts if the tenant's authentication methods policy allows it
+        (a phone number registered while SMS is disabled is not usable).
+    #>
     param($Snapshot, $Config)
     $o = Get-IcObjective $Config 'O1'
+    $disabled = @($Snapshot.disabledMethodTypes)
+    $usable = @($Config.mfaMethodTypes | Where-Object { $disabled -notcontains $_ })
     $users = Get-IcEnabledUsers $Snapshot
     if (-not $users.Count) { return New-IcResult $o 'Not measured' '' "$($Config.mfaTargetPercent)%" 'No enabled accounts found' }
     $unknown = @($users | Where-Object { $null -eq $_.mfaMethods })
-    $without = @($users | Where-Object { $null -ne $_.mfaMethods -and -not @($_.mfaMethods | Where-Object { $Config.mfaMethodTypes -contains $_ }).Count })
+    $without = @($users | Where-Object { $null -ne $_.mfaMethods -and -not @($_.mfaMethods | Where-Object { $usable -contains $_ }).Count })
+    $blocked = @($without | Where-Object { @($_.mfaMethods | Where-Object { $disabled -contains $_ }).Count })
     $measured = $users.Count - $unknown.Count
     if (-not $measured) { return New-IcResult $o 'Not measured' '' "$($Config.mfaTargetPercent)%" 'Authentication methods could not be read (needs UserAuthenticationMethod.Read.All)' }
     $pct = [math]::Floor(100 * ($measured - $without.Count) / $measured)
     $status = if ($pct -ge $Config.mfaTargetPercent) { 'Met' } else { 'Not met' }
     $details = "$($measured - $without.Count) of $measured enabled accounts have an MFA method"
     if ($unknown.Count) { $details += "; $($unknown.Count) could not be read" }
-    New-IcResult $o $status "$pct%" "$($Config.mfaTargetPercent)%" $details @($without | ForEach-Object displayName)
+    if ($disabled.Count) { $details += "; methods disabled by policy: $($disabled -join ', ')" }
+    $items = @($without | ForEach-Object {
+            if ($blocked -contains $_) { "$($_.displayName) (only methods disabled by policy)" } else { $_.displayName } })
+    New-IcResult $o $status "$pct%" "$($Config.mfaTargetPercent)%" $details $items
 }
 
 function Measure-IcGlobalAdmins {
@@ -319,6 +329,20 @@ function Get-IcLiveSnapshot {
         [pscustomobject]@{ displayName = "$($a.displayName)"; appId = "$($a.appId)"; credentials = $creds }
     }
 
+    # Methods switched off in the authentication methods policy (phone counts only if SMS or voice is on)
+    $disabledTypes = New-Object System.Collections.Generic.List[string]
+    try {
+        $amp = Invoke-MgGraphRequest -Method GET -Uri 'v1.0/policies/authenticationMethodsPolicy'
+        $state = @{}
+        foreach ($c in @($amp.authenticationMethodConfigurations)) { $state["$($c.id)"] = "$($c.state)" }
+        $map = @{ microsoftAuthenticator = @('MicrosoftAuthenticator'); fido2 = @('Fido2'); softwareOath = @('SoftwareOath'); phone = @('Sms', 'Voice') }
+        foreach ($t in $map.Keys) {
+            $known = @($map[$t] | Where-Object { $state.ContainsKey($_) })
+            if ($known.Count -and -not @($known | Where-Object { $state[$_] -eq 'enabled' }).Count) { $disabledTypes.Add($t) }
+        }
+    }
+    catch { Write-Verbose "Authentication methods policy not readable: $($_.Exception.Message)" }
+
     $ca = [pscustomobject]@{ readable = $false; policies = @() }
     try {
         $policies = foreach ($p in @(Get-IcGraphAll 'v1.0/identity/conditionalAccess/policies')) {
@@ -338,6 +362,7 @@ function Get-IcLiveSnapshot {
         snapshotDate = (Get-Date).ToUniversalTime().ToString('o')
         users = @($users)
         nonUserGlobalAdmins = $gaOther.ToArray()
+        disabledMethodTypes = $disabledTypes.ToArray()
         applications = @($apps)
         conditionalAccess = $ca
     }

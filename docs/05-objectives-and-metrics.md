@@ -37,7 +37,7 @@ every time. The identity metrics can be measured automatically from the Entra ID
 
 ## 5.3 First automated measurement (lab tenant, 4 December 2026)
 
-Run `IC-2026-12-04` of `Test-IsmsControls.ps1` against the live tenant, read-only, with access review
+First run of `Test-IsmsControls.ps1` against the live tenant, read-only, with access review
 campaign AR-2026-12-03 as input. Result: **5 of 8 met**, the same objectives as the manual measurement,
 but the script found more detail.
 
@@ -55,11 +55,38 @@ but the script found more detail.
 The O6 result shows why the check is automated: a person summarising an inventory report counted one
 long-lived app credential, the script counted three.
 
-## 5.4 How the numbers are produced
+## 5.4 Re-measurement after treatment (lab tenant, 4 December 2026)
+
+The same day, actions T1, T2 and T5 were carried out and all app secrets were rotated to 6 months
+(policy AU-10). The second run of `Test-IsmsControls.ps1` measured the effect: **7 of 8 met** (before: 5 of 8).
+
+| # | Before | After | What changed |
+|---|---|---|---|
+| O1 | 25% | 88% (8 of 9) | Five lab users registered Microsoft Authenticator themselves after a password reset (T5). Not met only because of the tenant owner account (see below) |
+| O2 | 1 | 1 | Unchanged |
+| O3 | 0 | 0 | Unchanged |
+| O4 | 100% | 100% | Unchanged |
+| O5 | 0 | 0 | The new break-glass account is an approved exception |
+| O6 | 3 | **0** | HR-Sync and Automation-Runbook secrets replaced with 6-month secrets, old ones deleted |
+| O7 | 0 (1 warning) | 0 | Legacy-Reporting secret rotated before it expired on 13 December |
+| O8 | 0 of 2 | **2 of 2** | Second break-glass account created (T2); both tested and recorded in [register/breakglass-tests.csv](../register/breakglass-tests.csv) |
+
+**Remaining gap in O1:** the tenant owner signs in with a personal Microsoft account. Its MFA is
+managed by Microsoft, outside the tenant, so the tenant cannot see or enforce it, and the check
+correctly does not count it. The account holds no admin role since the access review. Options for the
+next management review: move ownership to an organisational account and remove it, or accept and
+document the exception.
+
+**Measurement fix found on the way:** an admin added a phone number to one user, but SMS is disabled
+in the tenant's authentication methods policy, so the method could not be used. The first version of
+the check would have counted it. The check now reads the authentication methods policy and only counts
+methods the tenant allows. The phone number was removed again.
+
+## 5.5 How the numbers are produced
 
 O1 to O8 come from the same Microsoft Graph data the IAM projects already read, and are measured
 automatically by [`scripts/Test-IsmsControls.ps1`](../scripts/Test-IsmsControls.ps1) (read-only). Each
-run writes a dated evidence folder (`reports/IC-<date>/`) with the result, target and failing items per
+run writes a dated evidence folder (`reports/IC-<date>-<time>/`) with the result, target and failing items per
 objective. This delivers management review decision D4. Targets and exceptions are set in
 [`config/control-checks.json`](../config/control-checks.json).
 

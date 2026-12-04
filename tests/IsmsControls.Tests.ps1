@@ -38,6 +38,14 @@ Describe 'O1 MFA' {
         $t = New-Tenant; (Get-User $t 'Megan Bowen').mfaMethods = @('password')
         (Measure-IcMfa $t $config).Items | Should -Contain 'Megan Bowen'
     }
+    It 'does not count a phone number while SMS and voice are disabled by policy' {
+        $t = New-Tenant; (Get-User $t 'Megan Bowen').mfaMethods = @('password', 'phone')
+        (Measure-IcMfa $t $config).Items | Should -Contain 'Megan Bowen (only methods disabled by policy)'
+    }
+    It 'counts a phone number when the policy allows it' {
+        $t = New-Tenant; $t.disabledMethodTypes = @(); (Get-User $t 'Megan Bowen').mfaMethods = @('password', 'phone')
+        (Measure-IcMfa $t $config).Items -join ' ' | Should -Not -Match 'Megan'
+    }
     It 'ignores disabled accounts' {
         (Measure-IcMfa (New-Tenant) $config).Items | Should -Not -Contain 'Adele Vance'
     }
@@ -176,7 +184,7 @@ Describe 'Test-IsmsControls.ps1 -Simulate' {
     It 'writes the evidence files' {
         $out = Join-Path ([IO.Path]::GetTempPath()) ("ic-" + [guid]::NewGuid())
         & (Join-Path $root 'scripts\Test-IsmsControls.ps1') -Simulate -OutputFolder $out 6>$null | Out-Null
-        $run = Join-Path $out 'IC-2026-12-03-sample'
+        $run = Join-Path $out 'IC-2026-12-03-0900-sample'
         foreach ($f in 'control-check.md', 'results.csv', 'results.json') { Join-Path $run $f | Should -Exist }
         Get-Content (Join-Path $run 'control-check.md') -Raw | Should -Match '5 of 8 measured objectives met'
         Remove-Item $out -Recurse -Force

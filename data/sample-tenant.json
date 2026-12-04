@@ -16,6 +16,7 @@
     { "id": "u-bg1", "displayName": "Emergency Access 01", "userPrincipalName": "breakglass01@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": null, "mfaMethods": ["password", "fido2"], "roles": ["Global Administrator"] }
   ],
   "nonUserGlobalAdmins": [],
+  "disabledMethodTypes": ["phone"],
   "applications": [
     { "displayName": "NordGrid-HR-Sync", "appId": "app-hrsync", "credentials": [
       { "type": "Secret", "displayName": "hr-sync", "startDateTime": "2026-12-01T10:00:00Z", "endDateTime": "2028-12-01T10:00:00Z" } ] },

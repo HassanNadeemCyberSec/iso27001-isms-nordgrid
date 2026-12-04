@@ -82,11 +82,12 @@ consent grants in the monthly inventory.
 
 | Finding | Action | Owner | Due | Verified |
 |---|---|---|---|---|
-| NC-1 | T5, then T3 | IAM team, CISO | 2026-12-31 / 2027-01-31 | Open |
-| NC-2 | T1 | IAM team | 2026-12-15 | Open |
-| NC-3 | T2 | CISO | 2026-12-31 | Open |
+| NC-1 | T5, then T3 | IAM team, CISO | 2026-12-31 / 2027-01-31 | Correction done 2026-12-04 (T5: 8 of 9 accounts with MFA); stays open until enforcement (T3) and the tenant owner account are resolved |
+| NC-2 | T1 | IAM team | 2026-12-15 | **Closed 2026-12-04**: no admin-consented permissions left for Graph Command Line Tools |
+| NC-3 | T2 | CISO | 2026-12-31 | **Closed 2026-12-04**: two break-glass accounts, both tested (O8 = 2 of 2) |
 
-Corrective actions are checked in the next internal audit (planned June 2027) and reported in the
+Verification on 2026-12-04 used the automated control check
+([05 Objectives, section 5.4](../docs/05-objectives-and-metrics.md)). Corrective actions are checked in the next internal audit (planned June 2027) and reported in the
 [management review](../docs/06-management-review-2026-12.md).
 
 *The checks were run in the real NordGrid lab tenant; the company and its people are fictional.*

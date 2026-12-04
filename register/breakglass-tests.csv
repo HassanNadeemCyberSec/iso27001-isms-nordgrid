@@ -1,1 +1,3 @@
 Account,TestedOn,TestedBy,Result,Notes
+breakglass01@*,2026-12-04,Hassan Nadeem (lab owner acting as CISO),Success,"Signed in to the Entra admin center in a private browser window with password and MFA; Global Administrator role confirmed; signed out"
+breakglass02@*,2026-12-04,Hassan Nadeem (lab owner acting as CISO),Success,"First sign-in after creation (action T2): set a new password and registered Microsoft Authenticator, as required by security defaults; Global Administrator role confirmed; signed out. Observation: security defaults cannot exclude accounts, so both break-glass accounts depend on Authenticator until Conditional Access (Entra ID P1) replaces security defaults"
