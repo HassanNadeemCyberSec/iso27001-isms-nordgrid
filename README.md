@@ -63,12 +63,58 @@ markdown pages above and checks them:
 
 ```powershell
 .\scripts\Export-IsmsRegisters.ps1      # CSV -> docs/risk-register.md, docs/statement-of-applicability.md
-Invoke-Pester .\tests                   # checks scores, levels, the 93 controls, and links between them
+Invoke-Pester .\tests                   # checks the registers and the control-check logic (67 tests)
 ```
 
 The tests check, for example, that every score equals likelihood x impact, that High risks are never
 simply retained, that the SoA has exactly 93 controls, and that every control a risk relies on is
 applicable in the SoA.
+
+## Automated control checks
+
+The objectives O1 to O8 are not just written down: [`Test-IsmsControls.ps1`](scripts/Test-IsmsControls.ps1)
+measures them against the tenant through Microsoft Graph, using **read-only** permissions.
+
+| # | Objective | What the script checks | Annex A |
+|---|---|---|---|
+| O1 | Every user signs in with MFA | Enabled accounts with an MFA method (a password alone does not count) | 5.17, 8.5 |
+| O2 | Admin access is minimal | Permanent Global Administrators, break-glass not counted; also groups or apps holding the role | 8.2 |
+| O3 | Leavers lose access at once | HR leavers (terminated or end date passed) whose account is still enabled | 5.11, 5.18 |
+| O4 | Access is reviewed on time | Access review items decided within 14 days of the campaign | 5.18 |
+| O5 | No orphan accounts | Enabled accounts with no HR record, except approved exceptions | 5.16 |
+| O6 | Credentials are short-lived | App secrets valid over 6 months, certificates over 12 months | 5.17 |
+| O7 | No expired credentials | Expired secrets or certificates still registered; warns 30 days ahead | 5.17 |
+| O8 | Emergency access is ready | Break-glass accounts that are enabled, excluded from every enforced Conditional Access policy and tested in the last 6 months | 5.29, 8.2 |
+
+```powershell
+.\scripts\Test-IsmsControls.ps1 -Simulate                       # sample tenant, no sign-in
+.\scripts\Test-IsmsControls.ps1 -TenantId <tenant-id>           # live tenant, read-only
+.\scripts\Test-IsmsControls.ps1 -TenantId <tenant-id> -AccessReviewPath <campaign folder> -FailOnNotMet
+```
+
+Each run writes `reports/IC-<date>/control-check.md`, `results.csv` and `results.json` as evidence
+for the SoA and the management review. Targets, exceptions and the objective-to-control mapping are in
+[`config/control-checks.json`](config/control-checks.json); break-glass tests are recorded in
+[`register/breakglass-tests.csv`](register/breakglass-tests.csv). If the script cannot read something
+(for example Conditional Access policies without a licence), it says "not verified" instead of passing
+the check.
+
+Simulated run (the sample tenant mirrors the first lab measurement):
+
+```
+#   Objective                                 Result    Target    Status
+O1  Every user signs in with MFA              44%       100%      Not met
+O2  Admin access is minimal                   1         1 to 2    Met
+O3  Leavers lose access at once               0         0         Met
+O4  Access is reviewed on time                100%      100%      Met
+O5  No orphan accounts                        0         0         Met
+O6  Application credentials are short-lived   1         0         Not met
+      NordGrid-HR-Sync: secret valid 731 days (limit 180)
+O7  No expired credentials left behind        0         0         Met
+      NordGrid-Legacy-Reporting: secret expires 2026-12-13 (warning)
+O8  Emergency access is ready                 1         2         Not met
+5 met, 3 not met, 0 not measured
+```
 
 ## Honest scope
 

@@ -35,7 +35,33 @@ every time. The identity metrics can be measured automatically from the Entra ID
 | O9 | No incidents | n/a | |
 | O10 | Not measured in the lab | n/a | |
 
-## 5.3 How the numbers are produced
+## 5.3 First automated measurement (lab tenant, 4 December 2026)
 
-O1 to O8 come from the same Microsoft Graph data the IAM projects already read. They are the
-candidates for an automated control check (`Test-IsmsControls.ps1`, next step of this repository).
+Run `IC-2026-12-04` of `Test-IsmsControls.ps1` against the live tenant, read-only, with access review
+campaign AR-2026-12-03 as input. Result: **5 of 8 met**, the same objectives as the manual measurement,
+but the script found more detail.
+
+| # | Result | Target met? | What the script found |
+|---|---|---|---|
+| O1 | 25% (2 of 8 enabled accounts) | No | 6 accounts without a registered method: 5 lab users who never signed in, and the tenant owner account, which signs in with a personal Microsoft account whose MFA is managed outside the tenant; action T5 |
+| O2 | 1 | Yes | NordGrid Admin; break-glass not counted |
+| O3 | 0 | Yes | 2 leavers in HR, both disabled |
+| O4 | 100% | Yes | 24 of 24 items decided on time |
+| O5 | 0 | Yes | 3 approved exceptions (break-glass, admin, tenant owner) |
+| O6 | 3 credentials | No | NordGrid-HR-Sync secret valid 730 days, and **two 12-month secrets on NordGrid-Automation-Runbook that the manual measurement missed**; action T6 |
+| O7 | 0 | Yes | Warning: NordGrid-Legacy-Reporting secret expires on 13 December |
+| O8 | 0 of 2 | No | One break-glass account, no recorded test; no Conditional Access policies are enforced (no licence), so no exclusion is needed yet; action T2 |
+
+The O6 result shows why the check is automated: a person summarising an inventory report counted one
+long-lived app credential, the script counted three.
+
+## 5.4 How the numbers are produced
+
+O1 to O8 come from the same Microsoft Graph data the IAM projects already read, and are measured
+automatically by [`scripts/Test-IsmsControls.ps1`](../scripts/Test-IsmsControls.ps1) (read-only). Each
+run writes a dated evidence folder (`reports/IC-<date>/`) with the result, target and failing items per
+objective. This delivers management review decision D4. Targets and exceptions are set in
+[`config/control-checks.json`](../config/control-checks.json).
+
+O9 and O10 need records outside the tenant (incident tickets, training system) and are still
+measured by hand.

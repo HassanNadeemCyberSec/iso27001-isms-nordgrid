@@ -89,8 +89,8 @@ Describe 'Documents' {
         $broken | Should -BeNullOrEmpty
     }
     It 'contains no private tenant data' {
-        $hits = Get-ChildItem $root -Recurse -File | Where-Object FullName -notmatch '\\(\.git|tests)\\' |
-            Select-String -Pattern 'bd5cc062', 'haxan', 'gmail', 'onmicrosoft' -SimpleMatch
+        $hits = Get-ChildItem $root -Recurse -File | Where-Object FullName -notmatch '\\(\.git|tests|reports)\\' |
+            Select-String -Pattern 'bd5cc062', 'haxan', 'gmail', 'onmicrosoft', 'hassan ahmed' -SimpleMatch
         $hits | Should -BeNullOrEmpty
     }
 }

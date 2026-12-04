@@ -1,0 +1,11 @@
+CampaignId,ItemId,Decision,ReviewedBy,ReviewedOn
+AR-2026-12-01-sample,megan.bowen@nordgrid.example|Group|GRP-Dept-Finance,Remove,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,megan.bowen@nordgrid.example|Group|GRP-App-ERP,Remove,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,megan.bowen@nordgrid.example|Group|GRP-AllStaff,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,alex.wilber@nordgrid.example|Group|GRP-Dept-IT,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,alex.wilber@nordgrid.example|Group|GRP-AllStaff,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,johanna.lorenz@nordgrid.example|Group|GRP-App-VPN-Admin,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,johanna.lorenz@nordgrid.example|Group|GRP-Dept-IT,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,grady.archie@nordgrid.example|Group|GRP-App-ERP,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,isaiah.langer@nordgrid.example|Group|GRP-Dept-Sales,Keep,Sample reviewer,2026-12-03
+AR-2026-12-01-sample,admin@nordgrid.example|Role|Global Administrator,Keep,Sample reviewer,2026-12-03

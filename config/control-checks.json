@@ -1,0 +1,37 @@
+{
+  "_comment": "Targets and rules for the automated ISMS control checks (objectives O1 to O8 in docs/05-objectives-and-metrics.md). Read by scripts/Test-IsmsControls.ps1.",
+  "mfaMethodTypes": [
+    "microsoftAuthenticator",
+    "fido2",
+    "phone",
+    "softwareOath",
+    "windowsHelloForBusiness",
+    "platformCredential"
+  ],
+  "mfaTargetPercent": 100,
+  "globalAdminMin": 1,
+  "globalAdminMax": 2,
+  "breakGlassAccounts": ["breakglass0*@*"],
+  "breakGlassTarget": 2,
+  "breakGlassTestMaxAgeDays": 183,
+  "accessReviewDeadlineDays": 14,
+  "maxSecretLifetimeDays": 180,
+  "maxCertificateLifetimeDays": 365,
+  "credentialExpiryWarningDays": 30,
+  "hrExceptions": [
+    { "account": "breakglass0*@*", "reason": "Emergency access account, cloud-only by design" },
+    { "account": "admin@*", "reason": "Dedicated cloud admin account, separate from any daily account" },
+    { "account": "svc-*@*", "reason": "Service account with a named owner" },
+    { "account": "*#EXT#@*", "reason": "Lab tenant owner who signs in with a personal Microsoft account; reviewed and kept in access review AR-2026-12-03" }
+  ],
+  "objectives": [
+    { "id": "O1", "name": "Every user signs in with MFA", "controls": "5.17 8.5", "risks": "R01 R14", "owner": "IAM team", "action": "T5" },
+    { "id": "O2", "name": "Admin access is minimal", "controls": "8.2", "risks": "R01 R11", "owner": "CISO", "action": "" },
+    { "id": "O3", "name": "Leavers lose access at once", "controls": "5.11 5.18", "risks": "R02", "owner": "IAM team", "action": "" },
+    { "id": "O4", "name": "Access is reviewed on time", "controls": "5.18", "risks": "R02 R03 R09", "owner": "CISO", "action": "" },
+    { "id": "O5", "name": "No orphan accounts", "controls": "5.16", "risks": "R02", "owner": "IAM team", "action": "" },
+    { "id": "O6", "name": "Application credentials are short-lived", "controls": "5.17", "risks": "R04", "owner": "IAM team", "action": "T6" },
+    { "id": "O7", "name": "No expired credentials left behind", "controls": "5.17", "risks": "R04", "owner": "IAM team", "action": "" },
+    { "id": "O8", "name": "Emergency access is ready", "controls": "5.29 8.2", "risks": "R06", "owner": "CISO", "action": "T2" }
+  ]
+}

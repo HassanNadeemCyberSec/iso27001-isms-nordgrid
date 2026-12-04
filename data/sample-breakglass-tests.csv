@@ -1,0 +1,2 @@
+Account,TestedOn,TestedBy,Result,Notes
+breakglass01@*,2026-11-20,CISO,Success,Sample record: signed in with the FIDO2 key and signed out

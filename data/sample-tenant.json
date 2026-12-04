@@ -1,0 +1,35 @@
+{
+  "_comment": "Fictional NordGrid tenant for -Simulate. Mirrors the first measurement in docs/05 (3 December 2026): 5 users without MFA, one long-lived app secret, one break-glass account.",
+  "tenantName": "NordGrid GmbH (sample data)",
+  "snapshotDate": "2026-12-03T09:00:00Z",
+  "users": [
+    { "id": "u-1001", "displayName": "Megan Bowen", "userPrincipalName": "megan.bowen@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1001", "mfaMethods": ["password", "microsoftAuthenticator"], "roles": [] },
+    { "id": "u-1002", "displayName": "Alex Wilber", "userPrincipalName": "alex.wilber@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1002", "mfaMethods": ["password", "microsoftAuthenticator"], "roles": [] },
+    { "id": "u-1003", "displayName": "Adele Vance", "userPrincipalName": "adele.vance@nordgrid.example", "userType": "Member", "accountEnabled": false, "employeeId": "1003", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-1004", "displayName": "Lee Gu", "userPrincipalName": "lee.gu@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1004", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-1006", "displayName": "Isaiah Langer", "userPrincipalName": "isaiah.langer@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1006", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-1007", "displayName": "Johanna Lorenz", "userPrincipalName": "johanna.lorenz@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1007", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-1008", "displayName": "Nestor Wilke", "userPrincipalName": "nestor.wilke@nordgrid.example", "userType": "Member", "accountEnabled": false, "employeeId": "1008", "mfaMethods": ["password", "microsoftAuthenticator"], "roles": [] },
+    { "id": "u-1010", "displayName": "Grady Archie", "userPrincipalName": "grady.archie@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1010", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-1011", "displayName": "Lynne Robbins", "userPrincipalName": "lynne.robbins@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": "1011", "mfaMethods": ["password"], "roles": [] },
+    { "id": "u-admin", "displayName": "NordGrid Admin", "userPrincipalName": "admin@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": null, "mfaMethods": ["password", "microsoftAuthenticator"], "roles": ["Global Administrator"] },
+    { "id": "u-bg1", "displayName": "Emergency Access 01", "userPrincipalName": "breakglass01@nordgrid.example", "userType": "Member", "accountEnabled": true, "employeeId": null, "mfaMethods": ["password", "fido2"], "roles": ["Global Administrator"] }
+  ],
+  "nonUserGlobalAdmins": [],
+  "applications": [
+    { "displayName": "NordGrid-HR-Sync", "appId": "app-hrsync", "credentials": [
+      { "type": "Secret", "displayName": "hr-sync", "startDateTime": "2026-12-01T10:00:00Z", "endDateTime": "2028-12-01T10:00:00Z" } ] },
+    { "displayName": "NordGrid-Legacy-Reporting", "appId": "app-legacy", "credentials": [
+      { "type": "Secret", "displayName": "legacy", "startDateTime": "2026-06-16T10:00:00Z", "endDateTime": "2026-12-13T10:00:00Z" } ] },
+    { "displayName": "NordGrid-Invoice-Bot", "appId": "app-invoice", "credentials": [
+      { "type": "Certificate", "displayName": "CN=invoice-bot", "startDateTime": "2026-12-01T10:00:00Z", "endDateTime": "2027-11-30T10:00:00Z" } ] }
+  ],
+  "conditionalAccess": {
+    "readable": true,
+    "policies": [
+      { "displayName": "CA001 Require MFA for all users", "state": "enabled", "excludedUserIds": ["u-bg1"] },
+      { "displayName": "CA002 Block legacy authentication", "state": "enabled", "excludedUserIds": ["u-bg1"] },
+      { "displayName": "CA004 Block sign-ins outside Germany", "state": "enabledForReportingButNotEnforced", "excludedUserIds": [] }
+    ]
+  }
+}
